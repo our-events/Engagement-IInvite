@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ckb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بانگهێشتنامەی ئەحمەد و پێلان</title>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Slab:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;background:#ece6dc;font-family:Tahoma,Arial,sans-serif}
+/* 3:4 card, same shape as invite.png, so the map area always lines up */
+.card{position:relative;width:min(100vw,75vh,600px);width:min(100vw,75dvh,600px);aspect-ratio:3/4;overflow:hidden;perspective:1400px;box-shadow:0 20px 60px #0002}
+.invite{display:block;width:100%;height:100%}
+.door{position:absolute;top:0;width:50.3%;height:100%;z-index:2;transition:transform 2.4s cubic-bezier(.6,0,.25,1),filter 2.4s,visibility 0s 2.4s}
+.door img{display:block;width:100%;height:100%}
+.left{left:0;transform-origin:left center;box-shadow:3px 0 10px #0002}
+.right{right:0;transform-origin:right center;box-shadow:-3px 0 10px #0002}
+.open .door{visibility:hidden;filter:brightness(.8)}
+.open .left{transform:rotateY(-105deg)}
+.open .right{transform:rotateY(105deg)}
+.seal{position:absolute;top:50%;left:50%;width:27%;transform:translate(-50%,-50%);z-index:3;background:none;border:0;cursor:pointer;transition:opacity .5s,transform .5s,visibility .5s}
+.seal img{display:block;width:100%;filter:drop-shadow(0 8px 12px #0005);animation:pulse 2.4s ease-in-out infinite}
+.seal span{position:absolute;top:110%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#5b3a35;font-size:18px}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.open .seal{opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(1.3)}
+/* clickable address on invite.png */
+.map{position:absolute;left:25%;top:79.3%;width:31%;height:7.8%;border-radius:12px;visibility:hidden}
+.open .map{visibility:visible;transition:visibility 0s 1.8s;animation:glow 1.6s 2.4s 3}
+.map:focus-visible,.seal:focus-visible{outline:2px solid #7a2332}
+@keyframes glow{50%{box-shadow:0 0 0 3px #7a233266}}
+.seal span,.hint{font-family:'Josefin Slab',Georgia,serif;font-weight:600}
+.hint{position:absolute;left:25%;top:87.5%;width:31%;text-align:center;font-size:16px;color:#5b3a35;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <img class="invite" src="invite.png" alt="بانگهێشتکراون بۆ نیشانەکردنی ئەحمەد و پێلان، 27/12/2026، 7:00 PM، Erbil, Behirke">
+  <!-- PASTE YOUR GOOGLE MAPS LINK inside href below -->
+  <a class="map" href="https://www.google.com/maps/search/?api=1&query=Behirke+Erbil" target="_blank" rel="noopener" aria-label="کردنەوەی ناونیشان لە Google Maps"></a>
+  <div class="hint">click</div>
+  <div class="door left"><img src="left.png" alt=""></div>
+  <div class="door right"><img src="right.png" alt=""></div>
+  <button class="seal" type="button" aria-label="کردنەوەی بانگهێشتنامە">
+    <img src="seal.png" alt=""><span>click</span>
+  </button>
+</main>
+<script>
+document.querySelector('.seal').onclick = () => document.getElementById('card').classList.add('open');
+</script>
+</body>
+</html>
